@@ -13,3 +13,4 @@ pillow
 numpy
 opencv-python
 email-validator
+reportlab
