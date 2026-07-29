@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+sqlalchemy
+pydantic
+pydantic-settings
+python-multipart
+passlib
+bcrypt
+tensorflow
+pillow
+numpy
+opencv-python
+email-validator

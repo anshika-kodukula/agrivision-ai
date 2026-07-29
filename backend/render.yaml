@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: agrivision-ai-backend
+    runtime: python
+    plan: starter
+    region: oregon
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_NAME
+        value: AgriVision AI
+      - key: ENVIRONMENT
+        value: production
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agrivision-ai-db
+          property: connectionString
+      - key: MODEL_PATH
+        value: model/plant_disease_model.keras
+      - key: MODEL_INPUT_SIZE
+        value: "224"
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.55"
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+databases:
+  - name: agrivision-ai-db
+    plan: free
+    region: oregon
